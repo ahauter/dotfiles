@@ -1,3 +1,6 @@
+#!/bin/bash
+set -e
+
 rm -rf ~/.ssh/config
 ln -srf ./ssh_config ~/.ssh/config
 rm -rf ~/.config/nvim
@@ -24,7 +27,10 @@ ln -srf ./cpu_usage.sh "$HOME/.cpu_usage"
 # TMUX config
 rm -rf "$HOME/.tmux.conf"
 ln -srf ./tmux_config.conf "$HOME/.tmux.conf"
+ln -srf ./worktreePicker.sh  "$HOME/.worktreePicker"
+ln -srf ./projectPicker.sh   "$HOME/.projectPicker"
+ln -srf ./worktreeRemover.sh "$HOME/.worktreeRemover"
 
 #Vim wiki
 rm -rf ~/vimwiki
-ln -srf ~/Repositories/Personal/vimwiki ~/vimwiki
+ln -srf ~/Repos/Personal/vimwiki ~/vimwiki
