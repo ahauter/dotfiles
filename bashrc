@@ -118,6 +118,7 @@ fi
 . "$HOME/.cargo/env"
 export PATH=$PATH:/usr/local/go/bin
 export PATH="$PATH:$HOME/go/bin"
+export PATH="$PATH:$HOME/.zig"
 export PATH="$PATH:$HOME/.dotnet"
 export PATH="$PATH:$HOME/Repositories/Personal/terraform-provider-azure-b2c-ief"
 export PATH="$PATH:$HOME/Repositories/Personal/astrolabe/lsp"
@@ -151,6 +152,7 @@ plugins=(
   golang
 )
 source "$OSH/oh-my-bash.sh"
+source "$HOME/.vulkan_sdk/1.4.357.1/setup-env.sh"
 # Set default browser to firefox
 export BROWSER="/usr/bin/firefox"
 

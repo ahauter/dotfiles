@@ -16,4 +16,12 @@ if ! tmux has-session -t "=$SESSION" 2>/dev/null; then
 fi
 tmux set-option -t "$SESSION" @repo_path "$REPO"
 
-~/.worktreePicker "$REPO" && $IS_NEW && tmux kill-window -t "$SESSION:_init" 2>/dev/null
+if [ -n "$TMUX" ]; then
+  ~/.worktreePicker "$REPO"
+else
+  ~/.worktreePicker --no-switch "$REPO"
+fi
+WK_STATUS=$?
+
+[ $WK_STATUS -eq 0 ] && $IS_NEW && tmux kill-window -t "$SESSION:_init" 2>/dev/null
+[ $WK_STATUS -eq 0 ] && [ -z "$TMUX" ] && tmux attach-session -t "$SESSION"

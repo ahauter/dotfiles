@@ -1,5 +1,11 @@
 #!/bin/bash
 CD_MODE=false
+SWITCH_CLIENT=true
+
+if [ "$1" = "--no-switch" ]; then
+  SWITCH_CLIENT=false
+  shift
+fi
 
 _repo_from_git_dir() {
   local git_abs="$1"
@@ -68,12 +74,14 @@ if $CD_MODE; then
   exit 0
 fi
 
-# Get the real (non-popup) client to switch after the popup closes
-CLIENT=$(tmux list-clients -F '#{client_flags}|#{client_name}' 2>/dev/null \
-  | grep -v 'popup' | cut -d'|' -f2 | head -1)
-
 if ! tmux select-window -t "$SESSION:$WINDOW_NAME" 2>/dev/null; then
   tmux new-window -t "$SESSION" -n "$WINDOW_NAME" -c "$SELECTED_PATH"
 fi
 
-tmux switch-client -c "$CLIENT" -t "$SESSION:$WINDOW_NAME"
+if $SWITCH_CLIENT; then
+  # Get the real (non-popup) client to switch after the popup closes
+  CLIENT=$(tmux list-clients -F '#{client_flags}|#{client_name}' 2>/dev/null \
+    | grep -v 'popup' | cut -d'|' -f2 | head -1)
+
+  tmux switch-client -c "$CLIENT" -t "$SESSION:$WINDOW_NAME"
+fi
