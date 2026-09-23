@@ -1,5 +1,5 @@
 require("austinSettings.remap")
-require("austinSettings.packer")
+require("austinSettings.lazyVim")
 require("austinSettings.theme")
 
 vim.api.nvim_set_option("clipboard", "unnamedplus")
