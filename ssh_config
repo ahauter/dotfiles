@@ -12,3 +12,10 @@ Host home-server.local
   HostName home-server.local
   User root
   IdentityFile ~/.ssh/home-server
+  
+Host blog
+  HostName ssh.austinhauter.me
+  User austin
+  IdentityFile ~/.ssh/blogServer
+  IdentitiesOnly yes
+  ProxyCommand cloudflared access ssh --hostname %h

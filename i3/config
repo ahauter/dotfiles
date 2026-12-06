@@ -45,7 +45,7 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 floating_modifier $mod
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+bindsym $mod+Return exec ghostty
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -147,11 +147,12 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 
 assign [class="firefox"] $ws2
 assign [class="Gnome-terminal"] $ws6
+assign [class="ghostty"] $ws6
 assign [class="discord"] $ws3
-assign [class="teams-for-linux"] $ws3
 assign [class="obsidian"] $ws4
 assign [class="insomnia"] $ws7
 assign [class="Insomnia"] $ws7
+assign [class="Zig Vulkan Sphere"] $ws7
 assign [class="postman"] $ws7
 assign [class="Postman"] $ws7
 assign [class="chromium"] $ws7
