@@ -34,12 +34,12 @@ fi
 EXISTING=$(git -C "$REPO" worktree list --porcelain 2>/dev/null \
   | grep "^worktree" | awk '{print $2}' | grep -v "^${REPO}$")
 
-DISPLAY=$(echo "$EXISTING" | while IFS= read -r wt; do
+SHOW=$(echo "$EXISTING" | while IFS= read -r wt; do
   [ -z "$wt" ] && continue
   echo "${wt#$REPO/}"
 done)
 
-CHOICE=$(printf "%s\n[+ new]" "$DISPLAY" \
+CHOICE=$(printf "%s\n[+ new]" "$SHOW" \
   | fzf --reverse --prompt="Worktree > ")
 
 [ -z "$CHOICE" ] && exit 0
