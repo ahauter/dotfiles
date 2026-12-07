@@ -77,6 +77,7 @@ fi
 if ! tmux select-window -t "$SESSION:$WINDOW_NAME" 2>/dev/null; then
   tmux new-window -t "$SESSION" -n "$WINDOW_NAME" -c "$SELECTED_PATH"
 fi
+tmux set-option -w -t "$SESSION:$WINDOW_NAME" @base_path "$SELECTED_PATH"
 
 if $SWITCH_CLIENT; then
   # Get the real (non-popup) client to switch after the popup closes
